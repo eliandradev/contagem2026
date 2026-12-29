@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: "Unbounded", sans-serif;
+  text-align: center;
+  color: #fff6e6;
+  background: linear-gradient(180deg, #14123a 0%, #3b2463 65%, #a8486b 100%);
+}
+
+h1 {
+  font-weight: 300;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+.ano {
+  gap: 0;
+  color: #ffc857;
+}
+
+.ano .casa {
+  width: 1em;
+  height: 1.3em;
+  font-size: clamp(4rem, 18vw, 11rem);
+  background: none;
+}
+
+.ano .saindo,
+.ano .entrando {
+  animation-duration: 1.5s;
+}
+
+#fogos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+}
+
+.contador {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 4vw, 40px);
+  margin-top: 24px;
+}
+
+.bloco span {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 300;
+}
+
+.digitos {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Cada casa é uma "janela" que mostra um número por vez */
+.casa {
+  position: relative;
+  width: 1.3em;
+  height: 1.7em;
+  overflow: hidden;
+  font-size: clamp(1.8rem, 6vw, 3.5rem);
+  font-weight: 700;
+  background: #0d0b28;
+  border-radius: 10px;
+}
+
+.numero {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* O número antigo sobe e o novo entra por baixo */
+.saindo {
+  animation: sair 0.5s ease-in-out forwards;
+}
+
+.entrando {
+  animation: entrar 0.5s ease-in-out;
+}
+
+@keyframes sair {
+  to { transform: translateY(-100%); }
+}
+
+@keyframes entrar {
+  from { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saindo { display: none; }
+  .entrando { animation: none; }
+}

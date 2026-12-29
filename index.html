@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contagem regressiva </title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fogos" aria-hidden="true"></canvas>
+
+  <main>
+    <h1 id="titulo">Contagem regressiva para o fim de</h1>
+    <div class="digitos ano" id="ano"></div>
+
+    <div class="contador" id="contador" role="timer">
+      <div class="bloco"><div class="digitos" id="dias"></div><span>dias</span></div>
+      <div class="bloco"><div class="digitos" id="horas"></div><span>horas</span></div>
+      <div class="bloco"><div class="digitos" id="minutos"></div><span>minutos</span></div>
+      <div class="bloco"><div class="digitos" id="segundos"></div><span>segundos</span></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
