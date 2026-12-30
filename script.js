@@ -11,7 +11,7 @@ function atualizarDigitos(id, valor) {
 
   // Cria ou remove casas conforme a quantidade de dígitos
   while (area.children.length < texto.length) {
-    const casa = document.createElement("div");f
+    const casa = document.createElement("div");
     casa.className = "casa";
     area.appendChild(casa);
   }
